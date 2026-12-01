@@ -1,5 +1,5 @@
-const CACHE='cigar-calc-v45';
-const APP_SHELL=['./','./index.html','./manifest.webmanifest','./app.js?v=20261019-2','./db-enhance.js?v=20261127-1','./sales-tracking.js?v=20261019-3','./sales-orders.js?v=20261019-5','./sales-orders.css?v=20261019-1'];
+const CACHE='cigar-calc-v46';
+const APP_SHELL=['./','./index.html','./manifest.webmanifest','./app.js?v=20261019-2','./db-enhance.js?v=20261127-1','./sales-tracking.js?v=20261201-1','./sales-orders.js?v=20261019-5','./sales-orders.css?v=20261019-1'];
 
 self.addEventListener('install',event=>{
   event.waitUntil(
