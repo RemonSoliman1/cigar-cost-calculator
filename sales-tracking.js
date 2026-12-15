@@ -77,7 +77,8 @@
       });
     }
     customerSalesCache.forEach(o=>{
-      const items=Array.isArray(o.items)?o.items:[],grossTotal=items.reduce((n,i)=>n+num(i.quantity)*num(i.unit_price_egp),0),orderDiscount=num(o.order_discount_egp),netRows=items.map(i=>Math.max(0,num(i.quantity)*num(i.unit_price_egp)-num(i.item_discount_egp)-(grossTotal?orderDiscount*(num(i.quantity)*num(i.unit_price_egp)/grossTotal):0))),weights=netRows.map((n,i)=>n>0?n:(grossTotal?num(items[i].quantity)*num(items[i].unit_price_egp):0)),weightTotal=weights.reduce((a,b)=>a+b,0),actualPaid=num(o.total_paid_egp),distributed=0;
+      const items=Array.isArray(o.items)?o.items:[],grossTotal=items.reduce((n,i)=>n+num(i.quantity)*num(i.unit_price_egp),0),orderDiscount=num(o.order_discount_egp),netRows=items.map(i=>Math.max(0,num(i.quantity)*num(i.unit_price_egp)-num(i.item_discount_egp)-(grossTotal?orderDiscount*(num(i.quantity)*num(i.unit_price_egp)/grossTotal):0))),weights=netRows.map((n,i)=>n>0?n:(grossTotal?num(items[i].quantity)*num(items[i].unit_price_egp):0)),weightTotal=weights.reduce((a,b)=>a+b,0),actualPaid=num(o.total_paid_egp);
+      let distributed=0;
       items.forEach((i,index)=>{
         const saleUnits=Math.max(0,num(i.quantity)),multiplier=Math.max(1,num(i.stock_multiplier)||1),type=i.item_type==='Accessory'?'Accessory':'Cigar',isSampler=type==='Cigar'&&(multiplier>1||(Array.isArray(i.components_snapshot)&&i.components_snapshot.length>0)),quantity=type==='Accessory'?saleUnits:saleUnits*multiplier,unitCost=num(i.unit_cost_egp)/multiplier,lineCost=unitCost*quantity;
         const actualRevenue=index===items.length-1?Math.round((actualPaid-distributed)*100)/100:Math.round((actualPaid*(weightTotal?weights[index]/weightTotal:(items.length?1/items.length:0)))*100)/100;
